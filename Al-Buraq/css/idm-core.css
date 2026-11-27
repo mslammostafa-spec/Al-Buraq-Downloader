@@ -1,0 +1,887 @@
+/* ==========================================================================
+   Internet Download Manager (IDM) Clone - v6.43.19
+   Core Stylesheet: Win32 Classic Theme + Modern Dark Mode Support
+   ========================================================================== */
+
+:root {
+  --idm-font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  --idm-font-size: 12px;
+  --idm-bg-main: #f0f0f0;
+  --idm-bg-window: #ffffff;
+  --idm-bg-toolbar: #f4f4f4;
+  --idm-bg-menu: #f5f5f5;
+  --idm-bg-header: #e4e4e4;
+  --idm-bg-selection: #3399ff;
+  --idm-text-selection: #ffffff;
+  --idm-text-main: #000000;
+  --idm-text-muted: #555555;
+  --idm-border-light: #dfdfdf;
+  --idm-border-dark: #808080;
+  --idm-border-inset: #a0a0a0;
+  --idm-titlebar-bg: linear-gradient(180deg, #0f52ba 0%, #003399 100%);
+  --idm-titlebar-text: #ffffff;
+  --idm-progress-green: #2ecc71;
+  --idm-progress-blue: #3498db;
+  --idm-resume-pink: #ff1493;
+  --idm-button-grad: linear-gradient(180deg, #ffffff 0%, #e1e2e4 100%);
+  --idm-button-hover: linear-gradient(180deg, #eef3fb 0%, #cfdcf3 100%);
+  --idm-button-active: linear-gradient(180deg, #c5d7f3 0%, #e6effa 100%);
+  --idm-status-bg: #ece9d8;
+  --idm-modal-overlay: rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode {
+  --idm-bg-main: #1e1e1e;
+  --idm-bg-window: #252526;
+  --idm-bg-toolbar: #2d2d30;
+  --idm-bg-menu: #2d2d30;
+  --idm-bg-header: #333337;
+  --idm-bg-selection: #094771;
+  --idm-text-selection: #ffffff;
+  --idm-text-main: #e0e0e0;
+  --idm-text-muted: #aaaaaa;
+  --idm-border-light: #3e3e42;
+  --idm-border-dark: #555555;
+  --idm-border-inset: #444444;
+  --idm-titlebar-bg: linear-gradient(180deg, #2d2d30 0%, #1e1e1e 100%);
+  --idm-titlebar-text: #ffffff;
+  --idm-button-grad: linear-gradient(180deg, #3c3c40 0%, #2a2a2e 100%);
+  --idm-button-hover: linear-gradient(180deg, #4e4e52 0%, #3a3a3e 100%);
+  --idm-button-active: linear-gradient(180deg, #1f1f21 0%, #303034 100%);
+  --idm-status-bg: #2d2d30;
+  --idm-modal-overlay: rgba(0, 0, 0, 0.7);
+}
+
+body.big-text {
+  --idm-font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: var(--idm-font-family);
+  font-size: var(--idm-font-size);
+  color: var(--idm-text-main);
+  background-color: var(--idm-bg-main);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  direction: ltr; /* Can be toggled to rtl in settings */
+}
+
+body.rtl-dir {
+  direction: rtl;
+}
+
+/* App Outer Frame */
+#idm-app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border: 1px solid var(--idm-border-dark);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  background-color: var(--idm-bg-window);
+}
+
+/* 1. Titlebar (Win32 / Electron Native feel) */
+.idm-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  background: var(--idm-titlebar-bg);
+  color: var(--idm-titlebar-text);
+  padding: 0 8px;
+  -webkit-app-region: drag;
+}
+
+.idm-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.idm-app-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #27ae60;
+  color: white;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.idm-window-controls {
+  display: flex;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+
+.idm-win-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  width: 32px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+
+.idm-win-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.idm-win-btn.close-btn:hover {
+  background: #e81123;
+}
+
+/* 2. Menu Bar */
+.idm-menubar {
+  display: flex;
+  background: var(--idm-bg-menu);
+  border-bottom: 1px solid var(--idm-border-light);
+  padding: 1px 4px;
+}
+
+.idm-menu-item {
+  position: relative;
+  padding: 4px 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.idm-menu-item:hover, .idm-menu-item.active {
+  background: var(--idm-button-hover);
+  border-color: var(--idm-border-inset);
+}
+
+.idm-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background: var(--idm-bg-window);
+  border: 1px solid var(--idm-border-dark);
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+  display: none;
+  flex-direction: column;
+  z-index: 1000;
+  padding: 3px 0;
+}
+
+body.rtl-dir .idm-dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+.idm-menu-item.active .idm-dropdown-menu {
+  display: flex;
+}
+
+.idm-menu-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  cursor: pointer;
+  color: var(--idm-text-main);
+  font-size: 12px;
+}
+
+.idm-menu-option:hover {
+  background-color: var(--idm-bg-selection);
+  color: var(--idm-text-selection);
+}
+
+.idm-menu-shortcut {
+  font-size: 11px;
+  color: var(--idm-text-muted);
+  margin-left: 14px;
+}
+
+.idm-menu-option:hover .idm-menu-shortcut {
+  color: white;
+}
+
+.idm-menu-separator {
+  height: 1px;
+  background-color: var(--idm-border-light);
+  margin: 3px 4px;
+}
+
+/* 3. Toolbar (The 9 Standard Buttons) */
+.idm-toolbar {
+  display: flex;
+  align-items: center;
+  background: var(--idm-bg-toolbar);
+  border-bottom: 1px solid var(--idm-border-dark);
+  padding: 4px 8px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.idm-tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  height: 52px;
+  padding: 2px 6px;
+  background: var(--idm-button-grad);
+  border: 1px solid var(--idm-border-inset);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--idm-text-main);
+  transition: all 0.1s;
+}
+
+.idm-tool-btn:hover:not(:disabled) {
+  background: var(--idm-button-hover);
+  border-color: #4a8cdb;
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+.idm-tool-btn:active:not(:disabled) {
+  background: var(--idm-button-active);
+  transform: translateY(1px);
+}
+
+.idm-tool-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(80%);
+}
+
+.idm-tool-icon {
+  font-size: 18px;
+  margin-bottom: 2px;
+  display: inline-block;
+}
+
+.idm-toolbar-sep {
+  width: 1px;
+  height: 40px;
+  background-color: var(--idm-border-light);
+  margin: 0 4px;
+}
+
+.idm-toolbar-extra {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.rtl-dir .idm-toolbar-extra {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.idm-quick-search {
+  padding: 4px 8px;
+  border: 1px solid var(--idm-border-inset);
+  border-radius: 3px;
+  font-size: 11px;
+  background: var(--idm-bg-window);
+  color: var(--idm-text-main);
+}
+
+.idm-pill-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 12px;
+  border: 1px solid var(--idm-border-inset);
+  background: var(--idm-bg-window);
+  cursor: pointer;
+  color: var(--idm-text-main);
+}
+
+.idm-pill-btn.active {
+  background: #27ae60;
+  color: white;
+  border-color: #27ae60;
+}
+
+/* 4. Main Body: Split Sidebar & Table */
+.idm-main-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar Categories Tree */
+.idm-sidebar {
+  width: 220px;
+  min-width: 160px;
+  max-width: 380px;
+  background: var(--idm-bg-window);
+  border-right: 1px solid var(--idm-border-dark);
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+body.rtl-dir .idm-sidebar {
+  border-right: none;
+  border-left: 1px solid var(--idm-border-dark);
+}
+
+.idm-tree-group {
+  margin-bottom: 4px;
+}
+
+.idm-tree-node {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  cursor: pointer;
+  gap: 6px;
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+
+.idm-tree-node:hover {
+  background-color: #f1f6fe;
+}
+
+body.dark-mode .idm-tree-node:hover {
+  background-color: #333337;
+}
+
+.idm-tree-node.selected {
+  background-color: var(--idm-bg-selection);
+  color: var(--idm-text-selection);
+}
+
+.idm-tree-node.sub-item {
+  padding-left: 24px;
+}
+
+body.rtl-dir .idm-tree-node.sub-item {
+  padding-left: 8px;
+  padding-right: 24px;
+}
+
+.idm-tree-expander {
+  font-size: 10px;
+  width: 12px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.idm-tree-badge {
+  margin-left: auto;
+  font-size: 10px;
+  background: #d4e3fc;
+  color: #1a56a6;
+  border-radius: 10px;
+  padding: 1px 6px;
+  font-weight: 600;
+}
+
+body.dark-mode .idm-tree-badge {
+  background: #094771;
+  color: #ffffff;
+}
+
+/* Splitter Bar */
+.idm-splitter {
+  width: 4px;
+  background: var(--idm-bg-main);
+  cursor: col-resize;
+  border-left: 1px solid var(--idm-border-light);
+  border-right: 1px solid var(--idm-border-dark);
+}
+
+/* Table Area */
+.idm-table-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--idm-bg-window);
+  overflow: hidden;
+}
+
+.idm-table-scroll {
+  flex: 1;
+  overflow: auto;
+}
+
+.idm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.idm-table th {
+  position: sticky;
+  top: 0;
+  background: var(--idm-bg-header);
+  color: var(--idm-text-main);
+  padding: 5px 8px;
+  font-weight: 600;
+  border: 1px solid var(--idm-border-dark);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+body.rtl-dir .idm-table th {
+  text-align: right;
+}
+
+.idm-table th:hover {
+  background: #dcdcdc;
+}
+
+.idm-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--idm-border-light);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.idm-table tr:hover {
+  background-color: #f7faff;
+}
+
+body.dark-mode .idm-table tr:hover {
+  background-color: #2a2d30;
+}
+
+.idm-table tr.selected {
+  background-color: var(--idm-bg-selection) !important;
+  color: var(--idm-text-selection) !important;
+}
+
+.idm-table tr.selected td {
+  color: var(--idm-text-selection) !important;
+}
+
+/* Status cell with Progress Bar */
+.idm-status-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 140px;
+}
+
+.idm-progress-bg {
+  flex: 1;
+  height: 14px;
+  background: #e0e0e0;
+  border: 1px solid var(--idm-border-dark);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.idm-progress-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #5adb5a 0%, #2ecc71 100%);
+  transition: width 0.3s ease;
+}
+
+.idm-progress-fill.complete {
+  background: linear-gradient(180deg, #27ae60 0%, #1e8449 100%);
+}
+
+.idm-progress-fill.paused {
+  background: linear-gradient(180deg, #f39c12 0%, #d68910 100%);
+}
+
+.idm-progress-text {
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 42px;
+  text-align: right;
+}
+
+/* 5. Status Bar */
+.idm-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--idm-status-bg);
+  border-top: 1px solid var(--idm-border-dark);
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--idm-text-muted);
+}
+
+.idm-status-sections {
+  display: flex;
+  gap: 16px;
+}
+
+/* Modals & Dialogs (Universal Win32 Styling) */
+.idm-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--idm-modal-overlay);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.idm-modal-overlay.active {
+  display: flex;
+}
+
+.idm-dialog {
+  background: var(--idm-bg-window);
+  border: 2px solid #0055ea;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: idmPopIn 0.15s ease-out;
+}
+
+@keyframes idmPopIn {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.idm-dialog-titlebar {
+  background: linear-gradient(180deg, #0055ea 0%, #003db3 100%);
+  color: white;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.idm-dialog-close {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.idm-dialog-body {
+  padding: 14px;
+  overflow-y: auto;
+  color: var(--idm-text-main);
+  background-color: var(--idm-bg-window);
+}
+
+.idm-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--idm-bg-main);
+  border-top: 1px solid var(--idm-border-light);
+}
+
+/* Standard Inputs & Win32 Buttons */
+.idm-btn {
+  min-width: 80px;
+  padding: 5px 12px;
+  background: var(--idm-button-grad);
+  border: 1px solid var(--idm-border-dark);
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--idm-text-main);
+  transition: all 0.1s;
+}
+
+.idm-btn:hover {
+  background: var(--idm-button-hover);
+  border-color: #3399ff;
+}
+
+.idm-btn:active {
+  background: var(--idm-button-active);
+}
+
+.idm-btn.primary {
+  border-color: #0055ea;
+  font-weight: 600;
+}
+
+.idm-input {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--idm-border-inset);
+  border-radius: 2px;
+  font-size: 12px;
+  background: var(--idm-bg-window);
+  color: var(--idm-text-main);
+  outline: none;
+}
+
+.idm-input:focus {
+  border-color: #0055ea;
+  box-shadow: 0 0 3px rgba(0, 85, 234, 0.5);
+}
+
+/* Form Groups */
+.idm-form-row {
+  margin-bottom: 12px;
+}
+
+.idm-form-row label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.idm-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Progress Dialog & Dynamic Segmentation Chart */
+.idm-progress-dialog {
+  width: 620px;
+}
+
+.idm-metrics-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 12px;
+  margin: 12px 0;
+  font-size: 12px;
+  background: var(--idm-bg-main);
+  padding: 10px;
+  border: 1px solid var(--idm-border-light);
+  border-radius: 3px;
+}
+
+.idm-metrics-label {
+  color: var(--idm-text-muted);
+  font-weight: 500;
+}
+
+.idm-metrics-value {
+  font-weight: 600;
+  color: var(--idm-text-main);
+}
+
+/* Segmentation Chart (Start positions and download progress by connections) */
+.idm-segmentation-box {
+  margin-top: 14px;
+  border: 1px solid var(--idm-border-dark);
+  background: var(--idm-bg-window);
+  padding: 8px;
+  border-radius: 3px;
+}
+
+.idm-seg-title {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--idm-text-muted);
+}
+
+.idm-seg-bars-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #f8f8f8;
+  border: 1px solid var(--idm-border-inset);
+  padding: 6px;
+  position: relative;
+  min-height: 80px;
+}
+
+body.dark-mode .idm-seg-bars-container {
+  background: #1e1e1e;
+}
+
+.idm-connection-row {
+  display: flex;
+  align-items: center;
+  height: 10px;
+  background: #e9e9e9;
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark-mode .idm-connection-row {
+  background: #333333;
+}
+
+.idm-conn-chunk {
+  height: 100%;
+  position: absolute;
+  border-right: 1px solid white;
+}
+
+/* Pink resume vertical line marker as highlighted on page 5 and page 11 */
+.idm-pink-resume-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--idm-resume-pink);
+  box-shadow: 0 0 4px var(--idm-resume-pink);
+  z-index: 5;
+}
+
+/* Tabs System (Options Dialog 9 Tabs) */
+.idm-tabs-header {
+  display: flex;
+  border-bottom: 1px solid var(--idm-border-dark);
+  background: var(--idm-bg-main);
+  padding: 2px 4px 0 4px;
+  gap: 2px;
+  overflow-x: auto;
+}
+
+.idm-tab-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--idm-border-light);
+  border-bottom: none;
+  background: var(--idm-button-grad);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 3px 3px 0 0;
+  white-space: nowrap;
+}
+
+.idm-tab-btn.active {
+  background: var(--idm-bg-window);
+  border-color: var(--idm-border-dark);
+  border-bottom: 1px solid var(--idm-bg-window);
+  font-weight: 600;
+  margin-bottom: -1px;
+}
+
+.idm-tab-content {
+  display: none;
+  padding: 12px;
+  min-height: 280px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.idm-tab-content.active {
+  display: block;
+}
+
+/* Video Sniffer Floating Widget */
+.idm-video-sniffer-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 100;
+  display: inline-flex;
+  flex-direction: column;
+}
+
+body.rtl-dir .idm-video-sniffer-bar {
+  left: auto;
+  right: 14px;
+}
+
+.idm-sniffer-trigger {
+  background: #27ae60;
+  color: white;
+  border: 1px solid #1e8449;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.idm-sniffer-trigger:hover {
+  background: #2ecc71;
+}
+
+.idm-sniffer-dropdown {
+  background: var(--idm-bg-window);
+  border: 1px solid var(--idm-border-dark);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  margin-top: 4px;
+  border-radius: 3px;
+  overflow: hidden;
+  min-width: 200px;
+}
+
+.idm-sniffer-opt {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--idm-text-main);
+  border-bottom: 1px solid var(--idm-border-light);
+}
+
+.idm-sniffer-opt:hover {
+  background-color: var(--idm-bg-selection);
+  color: var(--idm-text-selection);
+}
+
+/* Context Menu */
+.idm-context-menu {
+  position: fixed;
+  background: var(--idm-bg-window);
+  border: 1px solid var(--idm-border-dark);
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.25);
+  z-index: 3000;
+  min-width: 180px;
+  display: none;
+  padding: 2px 0;
+}
+
+.idm-context-item {
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--idm-text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.idm-context-item:hover {
+  background: var(--idm-bg-selection);
+  color: var(--idm-text-selection);
+}

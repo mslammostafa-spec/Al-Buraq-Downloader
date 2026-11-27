@@ -1,0 +1,37 @@
+{
+  "name": "idm-electron-clone",
+  "version": "6.43.19",
+  "description": "Internet Download Manager (IDM) 6.43 Build 19 Complete Engineering Clone with Realm DB and Electron Desktop support",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "electron": "electron .",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": [
+    "idm",
+    "download-manager",
+    "realm-db",
+    "electron",
+    "dynamic-segmentation"
+  ],
+  "author": "IDM Engineering Clone Team",
+  "license": "MIT",
+  "optionalDependencies": {
+    "realm": "^12.6.0"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3"
+  },
+  "build": {
+    "appId": "com.tonec.idm.clone",
+    "productName": "Internet Download Manager",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

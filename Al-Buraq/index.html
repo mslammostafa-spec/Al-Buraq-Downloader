@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internet Download Manager 6.43 Build 19</title>
+  <link rel="stylesheet" href="css/idm-core.css">
+</head>
+<body class="rtl-dir">
+
+  <div id="idm-app-container">
+    
+    <!-- 1. Window Titlebar (Win32 & Electron Draggable) -->
+    <header class="idm-titlebar">
+      <div class="idm-title-left">
+        <div class="idm-app-icon">⬇</div>
+        <span id="app-window-title">Internet Download Manager 6.43 Build 19</span>
+      </div>
+      <div class="idm-window-controls">
+        <button class="idm-win-btn" id="btn-minimize" title="تصغير">🗕</button>
+        <button class="idm-win-btn" id="btn-maximize" title="تكبير">🗖</button>
+        <button class="idm-win-btn close-btn" id="btn-close" title="إغلاق">✕</button>
+      </div>
+    </header>
+
+    <!-- 2. Classic Menu Bar -->
+    <nav class="idm-menubar">
+      <!-- Tasks Menu -->
+      <div class="idm-menu-item" data-menu="tasks">
+        <span class="menu-label">المهام (Tasks)</span>
+        <div class="idm-dropdown-menu">
+          <div class="idm-menu-option" id="menu-add-url">
+            <span>إضافة تحميل جديد... (Add URL)</span>
+            <span class="idm-menu-shortcut">Ctrl+N</span>
+          </div>
+          <div class="idm-menu-option" id="menu-add-batch">
+            <span>إضافة تحميل دفعة... (Add batch download)</span>
+          </div>
+          <div class="idm-menu-option" id="menu-add-clipboard">
+            <span>استيراد روابط من الحافظة (Clipboard)</span>
+          </div>
+          <div class="idm-menu-separator"></div>
+          <div class="idm-menu-option" id="menu-grabber-wizard">
+            <span>مشروع زاحف مواقع جديد... (Run Site Grabber)</span>
+          </div>
+          <div class="idm-menu-separator"></div>
+          <div class="idm-menu-option" id="menu-export-db">
+            <span>تصدير قاعدة البيانات (Realm DB Export)</span>
+          </div>
+          <div class="idm-menu-option" id="menu-exit">
+            <span>خروج (Exit)</span>
+            <span class="idm-menu-shortcut">Alt+F4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- File Menu -->
+      <div class="idm-menu-item" data-menu="file">
+        <span class="menu-label">ملف (File)</span>
+        <div class="idm-dropdown-menu">
+          <div class="idm-menu-option" id="menu-file-stop">
+            <span>إيقاف التحميل المحدد (Stop)</span>
+          </div>
+          <div class="idm-menu-option" id="menu-file-resume">
+            <span>استئناف التحميل (Resume)</span>
+          </div>
+          <div class="idm-menu-option" id="menu-file-delete">
+            <span>حذف من القائمة (Delete)</span>
+            <span class="idm-menu-shortcut">Del</span>
+          </div>
+          <div class="idm-menu-separator"></div>
+          <div class="idm-menu-option" id="menu-file-redownload">
+            <span>إعادة التحميل من البداية (Redownload)</span>
+          </div>
+          <div class="idm-menu-option" id="menu-file-properties">
+            <span>خصائص الملف (Properties)...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Downloads Menu -->
+      <div class="idm-menu-item" data-menu="downloads">
+        <span class="menu-label">التحميلات (Downloads)</span>
+        <div class="idm-dropdown-menu">
+          <div class="idm-menu-option" id="menu-resume-all">
+            <span>استئناف جميع التحميلات (Resume All)</span>
+          </div>
+          <div class="idm-menu-option" id="menu-stop-all">
+            <span>إيقاف جميع التحميلات (Stop All)</span>
+          </div>
+          <div class="idm-menu-option" id="menu-delete-completed">
+            <span>حذف جميع المكتملة (Delete All Completed)</span>
+          </div>
+          <div class="idm-menu-separator"></div>
+          <div class="idm-menu-option" id="menu-speed-limiter">
+            <span>محدد السرعة (Speed Limiter)...</span>
+          </div>
+          <div class="idm-menu-option" id="menu-scheduler">
+            <span>المجدول وقوائم الانتظار (Scheduler)...</span>
+          </div>
+          <div class="idm-menu-option" id="menu-stop-queue">
+            <span>إيقاف تشغيل الطابور (Stop queue)</span>
+          </div>
+          <div class="idm-menu-separator"></div>
+          <div class="idm-menu-option" id="menu-options">
+            <span>الخيارات والإعدادات (Options)...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- View Menu -->
+      <div class="idm-menu-item" data-menu="view">
+        <span class="menu-label">عرض (View)</span>
+        <div class="idm-dropdown-menu">
+          <div class="idm-menu-option" id="menu-toggle-dark">
+            <span id="dark-mode-toggle-text">السمة الداكنة (Dark Theme Support)</span>
+            <span id="dark-mode-check">✓</span>
+          </div>
+          <div class="idm-menu-option" id="menu-toggle-sidebar">
+            <span>شجرة الفئات (Categories Tree)</span>
+            <span id="sidebar-check">✓</span>
+          </div>
+          <div class="idm-menu-option" id="menu-toggle-language">
+            <span id="lang-toggle-text">تبديل اللغة (Language: English / عربي)</span>
+          </div>
+          <div class="idm-menu-option" id="menu-toggle-bigtext">
+            <span>تكبير النصوص (Make text bigger - Win 10/11)</span>
+          </div>
+          <div class="idm-menu-separator"></div>
+          <div class="idm-menu-option" id="menu-video-sniffer-demo">
+            <span>مشغل الفيديو وأداة الالتقاط (Video Sniffer Demo)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Help Menu -->
+      <div class="idm-menu-item" data-menu="help">
+        <span class="menu-label">تعليمات (Help)</span>
+        <div class="idm-dropdown-menu">
+          <div class="idm-menu-option" id="menu-help-topics">
+            <span>مواضيع التعليمات (Help Topics)</span>
+            <span class="idm-menu-shortcut">F1</span>
+          </div>
+          <div class="idm-menu-option" id="menu-check-update">
+            <span>التحقق من وجود تحديثات (Quick Update)</span>
+          </div>
+          <div class="idm-menu-separator"></div>
+          <div class="idm-menu-option" id="menu-about">
+            <span>حول البرنامج (About IDM 6.43.19)...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration Menu -->
+      <div class="idm-menu-item" data-menu="reg">
+        <span class="menu-label">التسجيل (Registration)</span>
+        <div class="idm-dropdown-menu">
+          <div class="idm-menu-option" id="menu-registration-info">
+            <span>التسجيل وإدخال المفتاح (Registration)...</span>
+          </div>
+          <div class="idm-menu-option" id="menu-order-online">
+            <span>شراء ترخيص عبر الإنترنت (Order IDM Online)</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 3. Classic 9-Button Toolbar -->
+    <div class="idm-toolbar">
+      <!-- 1. Add URL -->
+      <button class="idm-tool-btn" id="btn-add-url" title="إضافة عنوان URL جديد للتحميل">
+        <span class="idm-tool-icon">➕</span>
+        <span>إضافة رابط<br>(Add URL)</span>
+      </button>
+
+      <!-- 2. Resume / Start -->
+      <button class="idm-tool-btn" id="btn-resume" title="استئناف أو بدء التحميل المحدد" disabled>
+        <span class="idm-tool-icon">▶</span>
+        <span>استئناف<br>(Resume)</span>
+      </button>
+
+      <!-- 3. Stop -->
+      <button class="idm-tool-btn" id="btn-stop" title="إيقاف التحميل المحدد مؤقتاً" disabled>
+        <span class="idm-tool-icon">⏸</span>
+        <span>إيقاف<br>(Stop)</span>
+      </button>
+
+      <!-- 4. Stop All -->
+      <button class="idm-tool-btn" id="btn-stop-all" title="إيقاف جميع التحميلات الجارية">
+        <span class="idm-tool-icon">⏹</span>
+        <span>إيقاف الكل<br>(Stop All)</span>
+      </button>
+
+      <!-- 5. Delete -->
+      <button class="idm-tool-btn" id="btn-delete" title="حذف التحميل المحدد" disabled>
+        <span class="idm-tool-icon">🗑</span>
+        <span>حذف<br>(Delete)</span>
+      </button>
+
+      <!-- 6. Delete Completed -->
+      <button class="idm-tool-btn" id="btn-delete-completed" title="حذف جميع الملفات المكتملة">
+        <span class="idm-tool-icon">🧹</span>
+        <span>حذف المكتمل<br>(Delete C.)</span>
+      </button>
+
+      <div class="idm-toolbar-sep"></div>
+
+      <!-- 7. Options -->
+      <button class="idm-tool-btn" id="btn-options" title="خيارات وإعدادات البرنامج بتبويباتها التسعة">
+        <span class="idm-tool-icon">⚙</span>
+        <span>الخيارات<br>(Options)</span>
+      </button>
+
+      <!-- 8. Scheduler -->
+      <button class="idm-tool-btn" id="btn-scheduler" title="المجدول وإدارة قوائم الانتظار">
+        <span class="idm-tool-icon">🕒</span>
+        <span>المجدول<br>(Scheduler)</span>
+      </button>
+
+      <!-- 9. Tell a Friend -->
+      <button class="idm-tool-btn" id="btn-tell-friend" title="مشاركة البرنامج وإخبار صديق">
+        <span class="idm-tool-icon">📢</span>
+        <span>أخبر صديقاً<br>(Tell a Friend)</span>
+      </button>
+
+      <!-- Toolbar Extra: Search & Sniffer Demo pill -->
+      <div class="idm-toolbar-extra">
+        <input type="text" id="quick-search-input" class="idm-quick-search" placeholder="بحث سريع في الملفات... (Filter)">
+        <button class="idm-pill-btn" id="btn-video-sniffer-pill" title="فتح مشغل الفيديو والتقاط الوسائط المتدفقة">
+          🎥 مشغل الفيديو والالتقاط
+        </button>
+        <button class="idm-pill-btn" id="btn-speed-limiter-pill" title="تبديل محدد السرعة">
+          ⚡ محدد السرعة: معطل
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. Main Body: Split Sidebar Categories Tree & Downloads Table -->
+    <div class="idm-main-layout">
+      
+      <!-- Left Sidebar: Categories Tree (شجرة الفئات) -->
+      <aside class="idm-sidebar" id="idm-sidebar-panel">
+        <div class="idm-tree-group">
+          
+          <!-- All Downloads Root -->
+          <div class="idm-tree-node selected" data-category="all" id="tree-all-downloads">
+            <span class="idm-tree-expander">▼</span>
+            <span>📂 جميع التنزيلات (All Downloads)</span>
+            <span class="idm-tree-badge" id="badge-all">0</span>
+          </div>
+
+          <!-- Category Sub-nodes -->
+          <div class="idm-tree-node sub-item" data-category="Music">
+            <span>🎵 الموسيقى (Music)</span>
+            <span class="idm-tree-badge" id="badge-music">0</span>
+          </div>
+          <div class="idm-tree-node sub-item" data-category="Video">
+            <span>🎬 الفيديو (Video)</span>
+            <span class="idm-tree-badge" id="badge-video">0</span>
+          </div>
+          <div class="idm-tree-node sub-item" data-category="Programs">
+            <span>💻 البرامج (Programs)</span>
+            <span class="idm-tree-badge" id="badge-programs">0</span>
+          </div>
+          <div class="idm-tree-node sub-item" data-category="Documents">
+            <span>📄 المستندات (Documents)</span>
+            <span class="idm-tree-badge" id="badge-documents">0</span>
+          </div>
+          <div class="idm-tree-node sub-item" data-category="Compressed">
+            <span>📦 الملفات المضغوطة (Compressed)</span>
+            <span class="idm-tree-badge" id="badge-compressed">0</span>
+          </div>
+
+          <!-- Unfinished Node -->
+          <div class="idm-tree-node" data-filter="unfinished" id="tree-unfinished">
+            <span class="idm-tree-expander">▶</span>
+            <span>⏳ غير مكتمل (Unfinished)</span>
+            <span class="idm-tree-badge" id="badge-unfinished">0</span>
+          </div>
+
+          <!-- Finished Node -->
+          <div class="idm-tree-node" data-filter="finished" id="tree-finished">
+            <span class="idm-tree-expander">▶</span>
+            <span>✅ مكتمل (Finished)</span>
+            <span class="idm-tree-badge" id="badge-finished">0</span>
+          </div>
+
+          <!-- Grabber Projects Node -->
+          <div class="idm-tree-node" data-filter="grabber" id="tree-grabber">
+            <span class="idm-tree-expander">▶</span>
+            <span>🌐 مشاريع الزاحف (Grabber projects)</span>
+            <span class="idm-tree-badge" id="badge-grabber">0</span>
+          </div>
+
+          <!-- Queues Node -->
+          <div class="idm-tree-node" data-filter="queues" id="tree-queues">
+            <span class="idm-tree-expander">▼</span>
+            <span>📋 الطوابير (Queues)</span>
+            <span class="idm-tree-badge" id="badge-queues">2</span>
+          </div>
+          <div class="idm-tree-node sub-item" data-queue="queue_main">
+            <span>طابور التحميل الرئيسي</span>
+          </div>
+          <div class="idm-tree-node sub-item" data-queue="queue_sync">
+            <span>طابور المزامنة</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Splitter Bar -->
+      <div class="idm-splitter" id="idm-splitter"></div>
+
+      <!-- Right Area: Downloads Table -->
+      <main class="idm-table-container">
+        <div class="idm-table-scroll">
+          <table class="idm-table" id="idm-downloads-table">
+            <thead>
+              <tr>
+                <th data-sort="filename" style="width: 250px;">اسم الملف (File name) ⬍</th>
+                <th data-sort="size" style="width: 90px;">الحجم (Size) ⬍</th>
+                <th data-sort="status" style="width: 180px;">الحالة والتقدم (Status) ⬍</th>
+                <th data-sort="timeLeft" style="width: 100px;">الوقت المتبقي (Time left) ⬍</th>
+                <th data-sort="speed" style="width: 100px;">السرعة (Speed) ⬍</th>
+                <th data-sort="queueId" style="width: 40px;">Q</th>
+                <th data-sort="description" style="min-width: 180px;">الوصف (Description)</th>
+              </tr>
+            </thead>
+            <tbody id="downloads-tbody">
+              <!-- Dynamically populated from Realm DB -->
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <!-- 5. Status Bar -->
+    <footer class="idm-statusbar">
+      <div class="idm-status-sections">
+        <span id="status-total-count">إجمالي الملفات: 0</span>
+        <span id="status-active-count">التحميلات الجارية: 0</span>
+        <span id="status-total-speed">السرعة الكلية: 0.0 KB/s</span>
+      </div>
+      <div>
+        <span id="status-db-info">قاعدة البيانات: Realm DB Engine v6.43 (Local)</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL DIALOGS ACCORDING TO SPECIFICATION BLUEPRINT                         -->
+  <!-- ========================================================================= -->
+
+  <!-- DIALOG 1: Add URL Dialog (الشكل 6: نافذة إضافة رابط جديد) -->
+  <div class="idm-modal-overlay" id="modal-add-url">
+    <div class="idm-dialog" style="width: 520px;">
+      <div class="idm-dialog-titlebar">
+        <span>Enter new address to download from (إضافة رابط جديد)</span>
+        <button class="idm-dialog-close" data-close="modal-add-url">✕</button>
+      </div>
+      <div class="idm-dialog-body">
+        <div class="idm-form-row">
+          <label>Enter new address to download from (أدخل عنوان الرابط):</label>
+          <input type="text" id="add-url-input" class="idm-input" placeholder="https://example.com/files/archive.zip" value="https://example.com/files/archive.zip">
+        </div>
+        
+        <div class="idm-form-row" style="margin-top: 14px;">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="add-url-auth-check">
+            <span>Use authorization (استخدام تسجيل الدخول والمصادقة)</span>
+          </label>
+        </div>
+
+        <div id="add-url-auth-fields" style="display: none; margin-top: 8px; background: var(--idm-bg-main); padding: 10px; border: 1px solid var(--idm-border-light); border-radius: 3px;">
+          <div style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+              <label>Login (اسم المستخدم):</label>
+              <input type="text" id="add-url-login" class="idm-input" placeholder="User">
+            </div>
+            <div style="flex: 1;">
+              <label>Password (كلمة المرور):</label>
+              <input type="password" id="add-url-password" class="idm-input" placeholder="••••••">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="idm-dialog-footer">
+        <button class="idm-btn primary" id="btn-add-url-ok">OK (موافق)</button>
+        <button class="idm-btn" data-close="modal-add-url">Cancel (إلغاء الأمر)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 2: Download File Info / Save As (الشكل 7: نافذة معلومات الملف) -->
+  <div class="idm-modal-overlay" id="modal-file-info">
+    <div class="idm-dialog" style="width: 560px;">
+      <div class="idm-dialog-titlebar">
+        <span>Download File Info (معلومات تحميل الملف)</span>
+        <button class="idm-dialog-close" data-close="modal-file-info">✕</button>
+      </div>
+      <div class="idm-dialog-body">
+        <div class="idm-form-row">
+          <label>Download File Info (رابط الملف):</label>
+          <input type="text" id="file-info-url" class="idm-input" readonly>
+        </div>
+        
+        <div style="display: flex; gap: 10px;" class="idm-form-row">
+          <div style="flex: 1;">
+            <label>Category (الفئة):</label>
+            <select id="file-info-category" class="idm-input">
+              <option value="Compressed">Compressed (الملفات المضغوطة)</option>
+              <option value="Programs">Programs (البرامج والتطبيقات)</option>
+              <option value="Video">Video (الفيديو والوسائط)</option>
+              <option value="Music">Music (الموسيقى)</option>
+              <option value="Documents">Documents (المستندات)</option>
+              <option value="General">General (عام)</option>
+            </select>
+          </div>
+          <div style="width: 140px;">
+            <label>File size (الحجم):</label>
+            <input type="text" id="file-info-size" class="idm-input" value="128 MB" readonly style="font-weight: bold; background: var(--idm-bg-main);">
+          </div>
+        </div>
+
+        <div class="idm-form-row">
+          <label>Save As (حفظ في):</label>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="file-info-save-as" class="idm-input" value="C:\Downloads\Compressed\archive.zip">
+            <button class="idm-btn" id="btn-browse-save-folder">...</button>
+          </div>
+        </div>
+
+        <div class="idm-form-row">
+          <label>Description (الوصف):</label>
+          <input type="text" id="file-info-description" class="idm-input" placeholder="اختياري: اكتب وصفاً للملف">
+        </div>
+
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="file-info-remember-path" checked>
+            <span>Remember this path for this category (تذكر هذا المسار لهذه الفئة)</span>
+          </label>
+        </div>
+      </div>
+      <div class="idm-dialog-footer" style="justify-content: space-between;">
+        <button class="idm-btn" id="btn-file-info-preview" title="معاينة محتويات ملف ZIP قبل التحميل">
+          Preview (معاينة)
+        </button>
+        <div style="display: flex; gap: 6px;">
+          <button class="idm-btn primary" id="btn-file-info-start">Start Download (بدء التنزيل)</button>
+          <button class="idm-btn" id="btn-file-info-later">Download Later (التحميل لاحقاً)</button>
+          <button class="idm-btn" data-close="modal-file-info">Cancel (إلغاء)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 3: Download Progress & Dynamic Segmentation Chart (الشكل 2 و 11) -->
+  <div class="idm-modal-overlay" id="modal-download-progress">
+    <div class="idm-dialog idm-progress-dialog">
+      <div class="idm-dialog-titlebar">
+        <span id="progress-dialog-title">62.4% ubuntu-24.04.iso</span>
+        <button class="idm-dialog-close" data-close="modal-download-progress">✕</button>
+      </div>
+      <div class="idm-dialog-body">
+        <div style="font-size: 11px; margin-bottom: 8px; color: var(--idm-text-muted); word-break: break-all;" id="progress-dialog-url">
+          https://releases.ubuntu.com/24.04/ubuntu-24.04-desktop-amd64.iso
+        </div>
+
+        <!-- Overall Progress Bar with striped green fill -->
+        <div class="idm-progress-bg" style="height: 22px; margin-bottom: 12px;">
+          <div class="idm-progress-fill" id="progress-dialog-main-fill" style="width: 62.4%;"></div>
+        </div>
+
+        <!-- Metrics Grid (As shown in Figure 2 of the report) -->
+        <div class="idm-metrics-grid">
+          <span class="idm-metrics-label">Status (الحالة):</span>
+          <span class="idm-metrics-value" id="progress-metric-status">Receiving data...</span>
+
+          <span class="idm-metrics-label">File size (حجم الملف):</span>
+          <span class="idm-metrics-value" id="progress-metric-filesize">5.8 GB</span>
+
+          <span class="idm-metrics-label">Downloaded (تم تنزيله):</span>
+          <span class="idm-metrics-value" id="progress-metric-downloaded">3.6 GB (62.4%)</span>
+
+          <span class="idm-metrics-label">Transfer rate (سرعة النقل):</span>
+          <span class="idm-metrics-value" id="progress-metric-speed">14.2 MB/s</span>
+
+          <span class="idm-metrics-label">Time left (الوقت المتبقي):</span>
+          <span class="idm-metrics-value" id="progress-metric-timeleft">4 min 12 sec</span>
+
+          <span class="idm-metrics-label">Resume capability (الاستئناف):</span>
+          <span class="idm-metrics-value" id="progress-metric-resume" style="color: #27ae60;">Yes (مدعوم)</span>
+        </div>
+
+        <!-- Dynamic File Segmentation Chart (قاعدة التنصيف - In-half division rule) -->
+        <div class="idm-segmentation-box" id="segmentation-container">
+          <div class="idm-seg-title">
+            Start positions and download progress by connections (مخطط التجزئة الديناميكي ومسارات الاتصال)
+          </div>
+          <div class="idm-seg-bars-container" id="connections-chart-container">
+            <!-- Connection rows generated dynamically with pink resumption vertical lines -->
+          </div>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="progress-check-on-complete" checked>
+            <span>Show this dialog on completion (إظهار هذا الحوار عند اكتمال التحميل)</span>
+          </label>
+        </div>
+      </div>
+      <div class="idm-dialog-footer">
+        <button class="idm-btn" id="btn-progress-toggle-details">Hide details (إخفاء التفاصيل)</button>
+        <button class="idm-btn" id="btn-progress-pause">Pause (إيقاف مؤقت)</button>
+        <button class="idm-btn" id="btn-progress-cancel">Cancel (إلغاء الأمر)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 4: Download Complete Dialog -->
+  <div class="idm-modal-overlay" id="modal-download-complete">
+    <div class="idm-dialog" style="width: 480px;">
+      <div class="idm-dialog-titlebar">
+        <span>Download Complete (اكتمل التنزيل بنجاح)</span>
+        <button class="idm-dialog-close" data-close="modal-download-complete">✕</button>
+      </div>
+      <div class="idm-dialog-body" style="text-align: center; padding: 20px;">
+        <div style="font-size: 38px; margin-bottom: 10px; color: #27ae60;">🎉</div>
+        <h3 id="complete-file-name" style="margin-bottom: 6px;">setup_video_editor.exe</h3>
+        <p style="font-size: 12px; color: var(--idm-text-muted); margin-bottom: 14px;" id="complete-file-details">
+          اكتمل التنزيل بنجاح. الحجم: 312 MB في C:\Downloads\Programs
+        </p>
+        <div style="display: flex; gap: 8px; justify-content: center;">
+          <button class="idm-btn primary" id="btn-complete-open">Open (فتح الملف)</button>
+          <button class="idm-btn" id="btn-complete-open-folder">Open with (فتح المجلد)</button>
+          <button class="idm-btn" data-close="modal-download-complete">Close (إغلاق)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 5: 9-Tab Options Dialog (الشكل 8 و صفحة 12-13 بالتفصيل) -->
+  <div class="idm-modal-overlay" id="modal-options">
+    <div class="idm-dialog" style="width: 650px;">
+      <div class="idm-dialog-titlebar">
+        <span>Configuration Options (نافذة الإعدادات بجميع تبويباتها التسعة)</span>
+        <button class="idm-dialog-close" data-close="modal-options">✕</button>
+      </div>
+      
+      <!-- 9 Tabs Header -->
+      <div class="idm-tabs-header">
+        <button class="idm-tab-btn active" data-tab="tab-general">1. General (عام)</button>
+        <button class="idm-tab-btn" data-tab="tab-filetypes">2. File Types (الأنواع)</button>
+        <button class="idm-tab-btn" data-tab="tab-connection">3. Connection (الاتصال)</button>
+        <button class="idm-tab-btn" data-tab="tab-saveto">4. Save To (حفظ في)</button>
+        <button class="idm-tab-btn" data-tab="tab-downloads">5. Downloads (التحميلات)</button>
+        <button class="idm-tab-btn" data-tab="tab-proxy">6. Proxy / Socks (البروكسي)</button>
+        <button class="idm-tab-btn" data-tab="tab-site-logins">7. Site Logins (المصادقة)</button>
+        <button class="idm-tab-btn" data-tab="tab-dialup">8. Dial Up / VPN</button>
+        <button class="idm-tab-btn" data-tab="tab-sounds">9. Sounds (الأصوات)</button>
+      </div>
+
+      <!-- Tab 1: General (الشكل 8) -->
+      <div class="idm-tab-content active" id="tab-general">
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="opt-start-windows" checked>
+            <span>Start IDM when Windows starts (تشغيل IDM تلقائياً مع بدء ويندوز)</span>
+          </label>
+        </div>
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="opt-adv-integration" checked>
+            <span>Use advanced browser integration (استخدام التكامل المتقدم مع المتصفحات)</span>
+          </label>
+        </div>
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="opt-capture-clipboard" checked>
+            <span>Capture downloads from the clipboard (مراقبة الحافظة والتقاط الروابط المنسوخة)</span>
+          </label>
+        </div>
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="opt-iemonitor">
+            <span>Start IEMonitor.exe for IE-based browsers (تشغيل وحدة مراقبة Internet Explorer)</span>
+          </label>
+        </div>
+        <hr style="border: none; border-top: 1px solid var(--idm-border-light); margin: 12px 0;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <span>Customize IDM Download panels in browsers (تخصيص لوحة التحميل العائمة في المتصفح):</span>
+          <button class="idm-btn" id="btn-edit-download-panel">Edit (تعديل)...</button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="idm-btn" id="btn-add-browser">Add Browser (إضافة متصفح)...</button>
+          <button class="idm-btn" id="btn-keys-shortcut">Keys (مفاتيح منع/إجبار الالتقاط)...</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: File Types -->
+      <div class="idm-tab-content" id="tab-filetypes">
+        <div class="idm-form-row">
+          <label>Automatically start downloading the following file types (امتدادات الملفات الملتقطة تلقائياً):</label>
+          <textarea id="opt-file-extensions" class="idm-input" rows="4" style="resize: vertical;">3GP 7Z AAC ACE AIF ARJ ASF AVI BIN BZ2 EXE GZ GZIP IMG ISO LZH M4A M4V MKV MOV MP3 MP4 MPA MPE MPEG MPG MSI MSU OGG OGV PDF PLJ PPS PPT PPTX QT R0* R1* RA RAR RM RMVB SEA SIT SITX TAR TIF TIFF TS WAV WMA WMV Z ZIP</textarea>
+        </div>
+        <div class="idm-form-row">
+          <label>Don't start downloading automatically from the following addresses (قائمة المواقع المستثناة):</label>
+          <textarea id="opt-exceptions-addresses" class="idm-input" rows="3">*.tonec.com
+*.google.com/recaptcha/*
+*.cloudflare.com/*</textarea>
+        </div>
+      </div>
+
+      <!-- Tab 3: Connection -->
+      <div class="idm-tab-content" id="tab-connection">
+        <div class="idm-form-row">
+          <label>Connection Type/Speed (نوع وسرعة الاتصال):</label>
+          <select id="opt-conn-type" class="idm-input">
+            <option>High Speed: Direct connection (Ethernet/Cable) / Wi-Fi / 4G / 5G</option>
+            <option>Medium Speed: DSL / 3G</option>
+            <option>Low Speed: Dial-Up Modem</option>
+          </select>
+        </div>
+        <div class="idm-form-row">
+          <label>Max. connection number (الحد الأقصى لعدد مسارات الاتصال والتجزئة):</label>
+          <select id="opt-max-connections" class="idm-input">
+            <option value="1">1 (Single connection)</option>
+            <option value="2">2</option>
+            <option value="4">4</option>
+            <option value="8" selected>8 (Default / موصى به)</option>
+            <option value="16">16 (High Throughput)</option>
+            <option value="32">32 (Extreme Acceleration)</option>
+          </select>
+        </div>
+        <div class="idm-form-row" style="background: var(--idm-bg-main); padding: 10px; border: 1px solid var(--idm-border-light); border-radius: 3px;">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="opt-download-limits-enable">
+            <span>Download Limits (تفعيل حدود التحميل لسياسات الاستخدام العادل Fair Access Policy)</span>
+          </label>
+          <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px;">
+            <span>أقصى حجم:</span>
+            <input type="number" id="opt-limit-size" class="idm-input" value="40" style="width: 80px;">
+            <span>ميجابايت كل</span>
+            <input type="number" id="opt-limit-hours" class="idm-input" value="1" style="width: 60px;">
+            <span>ساعة</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Save To -->
+      <div class="idm-tab-content" id="tab-saveto">
+        <div class="idm-form-row">
+          <label>Default download directory for 'General' (مجلد التنزيلات العام):</label>
+          <input type="text" id="opt-default-dir" class="idm-input" value="C:\Downloads">
+        </div>
+        <div class="idm-form-row">
+          <label>Temporary directory (المجلد المؤقت لتجميع الأجزاء):</label>
+          <input type="text" id="opt-temp-dir" class="idm-input" value="C:\Users\IDM\AppData\Local\Temp">
+        </div>
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="opt-remember-last-dir" checked>
+            <span>Change folder for ... category on last selected (تحديث مجلد الفئة لآخر مسار تم اختياره)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Tab 5: Downloads -->
+      <div class="idm-tab-content" id="tab-downloads">
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="opt-silent-mode">
+            <span>Silent Mode: Don't show start and completion dialogs (الوضع الصامت - عدم إظهار النوافذ المنبثقة)</span>
+          </label>
+        </div>
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="opt-ignore-time-changes" checked>
+            <span>Ignore file modification time changes (تجاهل تغير الطابع الزمني عند الاستئناف)</span>
+          </label>
+        </div>
+        <div class="idm-form-row">
+          <label>Custom User-Agent string (معرف المتصفح للروابط اليدوية):</label>
+          <input type="text" id="opt-user-agent" class="idm-input" value="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Tonec IDM/6.43.19">
+        </div>
+      </div>
+
+      <!-- Tab 6: Proxy / Socks -->
+      <div class="idm-tab-content" id="tab-proxy">
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="opt-proxy-enable">
+            <span>Use proxy / socks server (استخدام خادم وكيل / بروكسي)</span>
+          </label>
+        </div>
+        <div style="display: flex; gap: 8px;" class="idm-form-row">
+          <div style="flex: 2;">
+            <label>Proxy Host (الخادم):</label>
+            <input type="text" id="opt-proxy-host" class="idm-input" placeholder="127.0.0.1">
+          </div>
+          <div style="flex: 1;">
+            <label>Port (المنفذ):</label>
+            <input type="number" id="opt-proxy-port" class="idm-input" value="8080">
+          </div>
+        </div>
+        <div class="idm-form-row">
+          <button class="idm-btn" id="btn-get-system-proxy">Get from browser (نسخ إعدادات المتصفح تلقائياً)</button>
+        </div>
+      </div>
+
+      <!-- Tab 7: Site Logins -->
+      <div class="idm-tab-content" id="tab-site-logins">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span>Saved site login credentials (بيانات تسجيل الدخول للمواقع المحمية):</span>
+          <button class="idm-btn" id="btn-add-site-login">+ New (إضافة موقع)</button>
+        </div>
+        <div style="height: 180px; border: 1px solid var(--idm-border-dark); overflow-y: auto; background: var(--idm-bg-window);">
+          <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+            <thead>
+              <tr style="background: var(--idm-bg-header);">
+                <th style="padding: 4px; text-align: left; border: 1px solid var(--idm-border-light);">Site Pattern</th>
+                <th style="padding: 4px; text-align: left; border: 1px solid var(--idm-border-light);">User Name</th>
+                <th style="padding: 4px; width: 60px; border: 1px solid var(--idm-border-light);">Action</th>
+              </tr>
+            </thead>
+            <tbody id="site-logins-tbody">
+              <tr>
+                <td style="padding: 4px; border: 1px solid var(--idm-border-light);">https://members.example.com/*</td>
+                <td style="padding: 4px; border: 1px solid var(--idm-border-light);">premium_user</td>
+                <td style="padding: 4px; border: 1px solid var(--idm-border-light); text-align: center;"><button class="idm-btn" style="padding: 1px 6px; font-size: 10px;">حذف</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 8: Dial Up / VPN -->
+      <div class="idm-tab-content" id="tab-dialup">
+        <div class="idm-form-row">
+          <label>Connection / VPN Name (اسم الاتصال):</label>
+          <input type="text" class="idm-input" value="Default Windows VPN">
+        </div>
+        <div class="idm-form-row">
+          <label>Redial attempts (عدد محاولات إعادة الاتصال في حال الانقطاع):</label>
+          <input type="number" class="idm-input" value="5" style="width: 100px;">
+        </div>
+      </div>
+
+      <!-- Tab 9: Sounds -->
+      <div class="idm-tab-content" id="tab-sounds">
+        <p style="font-size: 12px; margin-bottom: 12px; color: var(--idm-text-muted);">
+          Play sounds on events (تشغيل نغمات صوتية عند وقوع الأحداث):
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="idm-checkbox-label">
+              <input type="checkbox" id="opt-sound-complete" checked>
+              <span>Download Complete (اكتمال التنزيل)</span>
+            </label>
+            <button class="idm-btn" id="btn-sound-test-complete">▶ Play Test (تجربة الصوت)</button>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="idm-checkbox-label">
+              <input type="checkbox" id="opt-sound-error" checked>
+              <span>Download Error (خطأ في التحميل)</span>
+            </label>
+            <button class="idm-btn" id="btn-sound-test-error">▶ Play Test (تجربة الصوت)</button>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="idm-checkbox-label">
+              <input type="checkbox" id="opt-sound-queue" checked>
+              <span>Queue Finished (اكتمال الطابور)</span>
+            </label>
+            <button class="idm-btn" id="btn-sound-test-queue">▶ Play Test (تجربة الصوت)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="idm-dialog-footer">
+        <button class="idm-btn primary" id="btn-options-save">OK (موافق)</button>
+        <button class="idm-btn" data-close="modal-options">Cancel (إلغاء الأمر)</button>
+        <button class="idm-btn" id="btn-options-apply">Apply (تطبيق)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 6: Scheduler Dialog (الشكل 4 و صفحة 7 و 13) -->
+  <div class="idm-modal-overlay" id="modal-scheduler">
+    <div class="idm-dialog" style="width: 660px;">
+      <div class="idm-dialog-titlebar">
+        <span>Scheduler (المجدول وقوائم الانتظار الذكية)</span>
+        <button class="idm-dialog-close" data-close="modal-scheduler">✕</button>
+      </div>
+      <div class="idm-dialog-body" style="display: flex; gap: 14px; min-height: 340px;">
+        <!-- Left: Queues Selection -->
+        <div style="width: 200px; border: 1px solid var(--idm-border-dark); background: var(--idm-bg-window); padding: 6px;">
+          <div style="font-weight: 600; font-size: 11px; margin-bottom: 6px;">قوائم الانتظار (Queues):</div>
+          <div class="idm-tree-node selected" id="sched-queue-main">طابور التحميل الرئيسي</div>
+          <div class="idm-tree-node" id="sched-queue-sync">طابور المزامنة</div>
+          <div style="margin-top: 14px;">
+            <button class="idm-btn" id="btn-new-queue" style="width: 100%; font-size: 11px;">+ إضافة طابور مخصص</button>
+          </div>
+        </div>
+
+        <!-- Right: Schedule Parameters -->
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; gap: 12px;">
+            <div style="flex: 1;">
+              <label style="font-size: 11px; font-weight: 600;">Start download at (وقت البدء):</label>
+              <input type="time" id="sched-start-time" class="idm-input" value="23:30">
+            </div>
+            <div style="flex: 1;">
+              <label style="font-size: 11px; font-weight: 600;">Stop download at (وقت الإيقاف):</label>
+              <input type="time" id="sched-stop-time" class="idm-input" value="06:30">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <label style="font-size: 11px; font-weight: 600;">Number of files at once (الملفات المتزامنة):</label>
+            <input type="number" id="sched-concurrent" class="idm-input" value="4" min="1" max="10" style="width: 70px;">
+          </div>
+
+          <div>
+            <label style="font-size: 11px; font-weight: 600;">When done (الإجراء عند الانتهاء):</label>
+            <select id="sched-when-done" class="idm-input">
+              <option value="nothing">لا شيء (Do nothing)</option>
+              <option value="hang_up">قطع الاتصال بالإنترنت (Hang up)</option>
+              <option value="shutdown">إيقاف تشغيل الكمبيوتر (Shut down computer)</option>
+              <option value="exit_idm">إغلاق برنامج IDM (Exit IDM)</option>
+              <option value="force_close">إجبار إغلاق العمليات (Force close processes)</option>
+            </select>
+          </div>
+
+          <!-- Files in Queue with ordering buttons -->
+          <div>
+            <div style="font-size: 11px; font-weight: 600; margin-bottom: 4px;">الملفات المجدولة في هذا الطابور:</div>
+            <div style="display: flex; gap: 6px;">
+              <div style="flex: 1; height: 110px; border: 1px solid var(--idm-border-inset); overflow-y: auto; background: var(--idm-bg-window); padding: 4px;" id="sched-files-list">
+                <div style="padding: 2px 4px; font-size: 11px;">1 ubuntu-24.04.iso</div>
+                <div style="padding: 2px 4px; font-size: 11px;">2 lecture_series_part3.mp4</div>
+                <div style="padding: 2px 4px; font-size: 11px;">3 dataset_export.zip</div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <button class="idm-btn" id="btn-sched-move-up" title="تقديم">▲</button>
+                <button class="idm-btn" id="btn-sched-move-down" title="تأخير">▼</button>
+                <button class="idm-btn" id="btn-sched-remove-item" title="إزالة">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="idm-dialog-footer">
+        <button class="idm-btn primary" id="btn-sched-start-now">Start Now (تشغيل الآن)</button>
+        <button class="idm-btn" id="btn-sched-stop">Stop (إيقاف)</button>
+        <button class="idm-btn" id="btn-sched-apply">Apply (تطبيق)</button>
+        <button class="idm-btn" data-close="modal-scheduler">Close (إغلاق)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 7: IDM Site Grabber & Spider (الشكل 9 و صفحة 7 و 13-14) -->
+  <div class="idm-modal-overlay" id="modal-grabber">
+    <div class="idm-dialog" style="width: 820px; height: 560px;">
+      <div class="idm-dialog-titlebar">
+        <span>IDM Grabber & Spider - Project Explorer (زاحف المواقع واستخراج المحتوى)</span>
+        <button class="idm-dialog-close" data-close="modal-grabber">✕</button>
+      </div>
+      
+      <!-- 10-Button Grabber Toolbar (صفحة 13-14 بالتقرير) -->
+      <div style="display: flex; gap: 4px; padding: 4px 8px; background: var(--idm-bg-toolbar); border-bottom: 1px solid var(--idm-border-dark); flex-wrap: wrap;">
+        <button class="idm-btn" id="grabber-btn-start-exploring" title="بدء فحص واستكشاف الموقع">▶ Start Exploring</button>
+        <button class="idm-btn" id="grabber-btn-stop-exploring" title="إيقاف الاستكشاف">⏹ Stop Exploring</button>
+        <button class="idm-btn" id="grabber-btn-check-all">Check All Files</button>
+        <button class="idm-btn" id="grabber-btn-uncheck-all">Uncheck All</button>
+        <button class="idm-btn primary" id="grabber-btn-start-download">⬇ Start Downloading</button>
+        <button class="idm-btn" id="grabber-btn-stop-download">Stop Downloading</button>
+        <button class="idm-btn" id="grabber-btn-add-to-main">Add to Main IDM List</button>
+        <button class="idm-btn" id="grabber-btn-update-all">Update all</button>
+        <button class="idm-btn" id="grabber-btn-stats">Show Statistics</button>
+      </div>
+
+      <!-- Main Grabber Body -->
+      <div class="idm-dialog-body" style="flex: 1; display: flex; padding: 0; overflow: hidden;">
+        <!-- Left: Site Hierarchy Tree -->
+        <div style="width: 240px; border-right: 1px solid var(--idm-border-dark); background: var(--idm-bg-window); padding: 8px; overflow-y: auto;">
+          <div style="font-weight: 600; margin-bottom: 6px;">▾ example.com (الموقع)</div>
+          <div style="padding-left: 14px; font-size: 11px;">▸ /images (الصور)</div>
+          <div style="padding-left: 14px; font-size: 11px;">▸ /media (الوسائط)</div>
+          <div style="padding-left: 14px; font-size: 11px;">▸ /docs (المستندات)</div>
+          <div style="padding-left: 14px; font-size: 11px;">▸ cdn.example.com</div>
+        </div>
+
+        <!-- Right: Discovered Files Table (الشكل 9) -->
+        <div style="flex: 1; overflow-y: auto; background: var(--idm-bg-window);">
+          <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+            <thead>
+              <tr style="background: var(--idm-bg-header); position: sticky; top: 0;">
+                <th style="padding: 4px; width: 30px;"><input type="checkbox" id="grabber-master-check" checked></th>
+                <th style="padding: 4px; text-align: left;">File name (اسم الملف)</th>
+                <th style="padding: 4px; width: 90px; text-align: right;">Size (الحجم)</th>
+                <th style="padding: 4px; width: 80px; text-align: center;">Type (النوع)</th>
+                <th style="padding: 4px; width: 100px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="grabber-files-tbody">
+              <tr>
+                <td style="padding: 4px; text-align: center;"><input type="checkbox" checked></td>
+                <td style="padding: 4px;">photo_001.jpg</td>
+                <td style="padding: 4px; text-align: right;">412 KB</td>
+                <td style="padding: 4px; text-align: center;">JPEG</td>
+                <td style="padding: 4px; color: #27ae60;">Discovered</td>
+              </tr>
+              <tr>
+                <td style="padding: 4px; text-align: center;"><input type="checkbox" checked></td>
+                <td style="padding: 4px;">photo_002.jpg</td>
+                <td style="padding: 4px; text-align: right;">388 KB</td>
+                <td style="padding: 4px; text-align: center;">JPEG</td>
+                <td style="padding: 4px; color: #27ae60;">Discovered</td>
+              </tr>
+              <tr>
+                <td style="padding: 4px; text-align: center;"><input type="checkbox" checked></td>
+                <td style="padding: 4px;">intro.mp4</td>
+                <td style="padding: 4px; text-align: right;">14 MB</td>
+                <td style="padding: 4px; text-align: center;">Video</td>
+                <td style="padding: 4px; color: #27ae60;">Discovered</td>
+              </tr>
+              <tr>
+                <td style="padding: 4px; text-align: center;"><input type="checkbox" checked></td>
+                <td style="padding: 4px;">brochure.pdf</td>
+                <td style="padding: 4px; text-align: right;">2.1 MB</td>
+                <td style="padding: 4px; text-align: center;">PDF</td>
+                <td style="padding: 4px; color: #27ae60;">Discovered</td>
+              </tr>
+              <tr>
+                <td style="padding: 4px; text-align: center;"><input type="checkbox" checked></td>
+                <td style="padding: 4px;">style.css</td>
+                <td style="padding: 4px; text-align: right;">18 KB</td>
+                <td style="padding: 4px; text-align: center;">CSS</td>
+                <td style="padding: 4px; color: #27ae60;">Discovered</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="idm-dialog-footer">
+        <button class="idm-btn" data-close="modal-grabber">Close (إغلاق)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 8: Floating Video Sniffer Demo (الشكل 3: لوحة تحميل الفيديو العائمة) -->
+  <div class="idm-modal-overlay" id="modal-video-sniffer">
+    <div class="idm-dialog" style="width: 700px;">
+      <div class="idm-dialog-titlebar">
+        <span>Web Video Player + IDM Video Panel Demo (التقاط الوسائط المتدفقة)</span>
+        <button class="idm-dialog-close" data-close="modal-video-sniffer">✕</button>
+      </div>
+      <div class="idm-dialog-body" style="padding: 0; background: #000; position: relative; min-height: 380px; display: flex; align-items: center; justify-content: center;">
+        
+        <!-- Interactive IDM Floating Download Panel hovering over video -->
+        <div class="idm-video-sniffer-bar">
+          <button class="idm-sniffer-trigger" id="btn-video-sniffer-dropdown">
+            <span>⬇ Download this video (تحميل هذا الفيديو)</span>
+            <span style="font-size: 9px;">▼</span>
+          </button>
+          <div class="idm-sniffer-dropdown" id="video-sniffer-menu" style="display: none;">
+            <div class="idm-sniffer-opt" data-format="MP4 1080p" data-size="155189248" data-name="web_stream_1080p.mp4">
+              <span>MP4 1080p (Full HD)</span>
+              <span style="font-weight: 600;">148 MB</span>
+            </div>
+            <div class="idm-sniffer-opt" data-format="MP4 720p" data-size="65011712" data-name="web_stream_720p.mp4">
+              <span>MP4 720p (HD)</span>
+              <span style="font-weight: 600;">62 MB</span>
+            </div>
+            <div class="idm-sniffer-opt" data-format="TS 480p" data-size="32505856" data-name="web_stream_ts_converted.mp4">
+              <span>TS 480p (HLS Segmented TS → MP4)</span>
+              <span style="font-weight: 600;">31 MB</span>
+            </div>
+            <div class="idm-sniffer-opt" data-format="MP4 360p" data-size="18874368" data-name="web_stream_360p.mp4">
+              <span>MP4 360p (Mobile)</span>
+              <span style="font-weight: 600;">18 MB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulated Video Frame -->
+        <div style="text-align: center; color: white;">
+          <div style="font-size: 64px; opacity: 0.8; margin-bottom: 10px;">▶</div>
+          <div style="font-size: 15px; font-weight: 600;">Simulated High Definition Video Stream (HLS / DASH / MP4)</div>
+          <p style="font-size: 12px; color: #aaa; margin-top: 6px;">انقر فوق الزر الأخضر العائم في الأعلى لاختيار الجودة وإرسالها فوراً إلى محرك IDM للتنزيل والدمج المباشر (Direct Muxing)</p>
+        </div>
+      </div>
+      <div class="idm-dialog-footer">
+        <button class="idm-btn" data-close="modal-video-sniffer">Close (إغلاق المشغل)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 9: ZIP Previewer Modal (معاينة محتويات ملفات ZIP قبل التحميل) -->
+  <div class="idm-modal-overlay" id="modal-zip-preview">
+    <div class="idm-dialog" style="width: 500px;">
+      <div class="idm-dialog-titlebar">
+        <span>ZIP Archive Previewer (معاينة محتويات الأرشيف المضغوط)</span>
+        <button class="idm-dialog-close" data-close="modal-zip-preview">✕</button>
+      </div>
+      <div class="idm-dialog-body">
+        <p style="font-size: 11px; margin-bottom: 8px;">محتويات الأرشيف المضغوط المستخرجة من الفهرس الرأسي (ZIP Central Directory):</p>
+        <div style="border: 1px solid var(--idm-border-dark); height: 160px; overflow-y: auto; background: var(--idm-bg-window); padding: 4px; font-size: 11px;">
+          <div style="padding: 2px;">📁 /bin/ (مجلد البرمجيات)</div>
+          <div style="padding: 2px 14px;">📄 application.exe (84.2 MB)</div>
+          <div style="padding: 2px 14px;">📄 runtime_core.dll (18.1 MB)</div>
+          <div style="padding: 2px;">📁 /docs/ (مجلد الوثائق)</div>
+          <div style="padding: 2px 14px;">📄 readme_first.txt (12 KB)</div>
+          <div style="padding: 2px 14px;">📄 license.pdf (1.4 MB)</div>
+          <div style="padding: 2px;">📁 /assets/</div>
+          <div style="padding: 2px 14px;">🖼 icons_pack.zip (24 MB)</div>
+        </div>
+      </div>
+      <div class="idm-dialog-footer">
+        <button class="idm-btn primary" data-close="modal-zip-preview">OK (حسناً)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 10: Speed Limiter Dialog -->
+  <div class="idm-modal-overlay" id="modal-speed-limiter">
+    <div class="idm-dialog" style="width: 380px;">
+      <div class="idm-dialog-titlebar">
+        <span>Speed Limiter Settings (إعدادات محدد السرعة)</span>
+        <button class="idm-dialog-close" data-close="modal-speed-limiter">✕</button>
+      </div>
+      <div class="idm-dialog-body">
+        <div class="idm-form-row">
+          <label class="idm-checkbox-label">
+            <input type="checkbox" id="limiter-enable-checkbox">
+            <span>Turn on Speed Limiter (تشغيل محدد السرعة)</span>
+          </label>
+        </div>
+        <div class="idm-form-row">
+          <label>Maximum download speed (أقصى سرعة تنزيل لكل ملف):</label>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <input type="number" id="limiter-speed-kb" class="idm-input" value="1024" style="width: 120px;">
+            <span>كيلوبايت / ثانية (KB/s)</span>
+          </div>
+        </div>
+      </div>
+      <div class="idm-dialog-footer">
+        <button class="idm-btn primary" id="btn-save-speed-limiter">OK (موافق)</button>
+        <button class="idm-btn" data-close="modal-speed-limiter">Cancel (إلغاء)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 11: About & Registration Dialog -->
+  <div class="idm-modal-overlay" id="modal-about">
+    <div class="idm-dialog" style="width: 460px;">
+      <div class="idm-dialog-titlebar">
+        <span>About Internet Download Manager</span>
+        <button class="idm-dialog-close" data-close="modal-about">✕</button>
+      </div>
+      <div class="idm-dialog-body" style="text-align: center; padding: 18px;">
+        <div style="display: inline-block; width: 44px; height: 44px; border-radius: 50%; background: #27ae60; color: white; font-size: 26px; line-height: 44px; margin-bottom: 8px;">⬇</div>
+        <h3 style="margin-bottom: 4px;">Internet Download Manager</h3>
+        <p style="font-weight: 600; color: #0055ea; margin-bottom: 8px;">Version 6.43 Build 19 (Released Nov 25, 2026)</p>
+        <p style="font-size: 11px; color: var(--idm-text-muted); line-height: 1.6; margin-bottom: 12px;">
+          Developed by Tonec Inc. © 1999–2026. All rights reserved.<br>
+          نسخة الاستنساخ الهندسي المطابقة للدليل والمواصفات الرسمية.<br>
+          بنية Realm DB فائقة الأداء مع جاهزية حزمة Electron لسطح المكتب.
+        </p>
+        <div style="background: var(--idm-bg-main); padding: 8px; border: 1px solid var(--idm-border-light); font-size: 11px; margin-bottom: 12px;">
+          حالة الترخيص: مرخص بالكامل (Full Registered License)
+        </div>
+      </div>
+      <div class="idm-dialog-footer" style="justify-content: center;">
+        <button class="idm-btn primary" data-close="modal-about">OK (موافق)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Context Menu (Right Click) -->
+  <div class="idm-context-menu" id="table-context-menu">
+    <div class="idm-context-item" id="ctx-resume">▶ استئناف (Resume)</div>
+    <div class="idm-context-item" id="ctx-pause">⏸ إيقاف مؤقت (Pause)</div>
+    <div class="idm-context-item" id="ctx-stop">⏹ إيقاف (Stop)</div>
+    <div class="idm-menu-separator"></div>
+    <div class="idm-context-item" id="ctx-open">📂 فتح الملف (Open)</div>
+    <div class="idm-context-item" id="ctx-open-folder">📁 فتح مجلد الحفظ (Open Folder)</div>
+    <div class="idm-menu-separator"></div>
+    <div class="idm-context-item" id="ctx-copy-url">🔗 نسخ رابط التحميل (Copy URL)</div>
+    <div class="idm-context-item" id="ctx-redownload">🔄 إعادة التحميل (Redownload)</div>
+    <div class="idm-context-item" id="ctx-delete">🗑 حذف (Delete)</div>
+    <div class="idm-menu-separator"></div>
+    <div class="idm-context-item" id="ctx-properties">⚙ خصائص (Properties)...</div>
+  </div>
+
+  <!-- JavaScript Scripts: Realm Schemas, DB Engine, Download Engine, Dialogs, Main App -->
+  <script src="js/realm-schema.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/download-engine.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
